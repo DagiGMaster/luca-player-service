@@ -4,8 +4,11 @@ import playersRouter from "./routes/players";
 const app = express();
 app.use(express.json());
 
-app.get("/health", (_, res) => {
-  res.status(200).json({ status: "ok" });
+app.get("/api/players/health", (_req, res) => {
+  res.json({
+    service: "player-service",
+    status: "ok",
+  });
 });
 
 app.use("/api/players", playersRouter);
